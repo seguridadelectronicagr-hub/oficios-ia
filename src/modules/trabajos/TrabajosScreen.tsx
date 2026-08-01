@@ -9,6 +9,8 @@ import { TRABAJO_ESTADOS, TRABAJO_PRIORIDADES } from './types'
 import { loadTrabajos, createTrabajo, updateTrabajo, deleteTrabajo } from './storage'
 import './styles.css'
 
+import type { CobrosOpenParams } from '../cobros/types'
+
 type ScreenMode = 'list' | 'form' | 'details'
 
 interface FormValues {
@@ -45,7 +47,13 @@ function formatMoney(n: number) {
   return new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' }).format(n)
 }
 
-export default function TrabajosScreen({ onBack }: { onBack: () => void }) {
+export default function TrabajosScreen({
+  onBack,
+  onRegistrarCobro,
+}: {
+  onBack: () => void
+  onRegistrarCobro?: (params: CobrosOpenParams) => void
+}) {
   const [trabajos, setTrabajos] = useState(() => loadTrabajos())
   const [clientes] = useState<Cliente[]>(() => loadClientes())
   const [presupuestos] = useState<Presupuesto[]>(() => loadPresupuestos())
@@ -448,6 +456,15 @@ export default function TrabajosScreen({ onBack }: { onBack: () => void }) {
               {selected.estado !== 'finalizado' ? (
                 <button type="button" className="button button--primary" onClick={() => handleFinalizar(selected.id)}>
                   Finalizar
+                </button>
+              ) : null}
+              {onRegistrarCobro ? (
+                <button
+                  type="button"
+                  className="button button--secondary"
+                  onClick={() => onRegistrarCobro({ clienteId: selected.clienteId, clienteNombre: selected.clienteNombre, trabajoId: selected.id, trabajoTitulo: selected.titulo })}
+                >
+                  Registrar cobro
                 </button>
               ) : null}
               <button type="button" className="button button--link" onClick={() => handleDelete(selected.id)}>

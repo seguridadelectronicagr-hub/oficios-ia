@@ -8,16 +8,33 @@ import ConfigScreen from './modules/config/ConfigScreen'
 import EconomiaScreen from './modules/economia/EconomiaScreen'
 import MasScreen from './modules/mas/MasScreen'
 import TrabajosScreen from './modules/trabajos/TrabajosScreen'
+import CobrosScreen from './modules/cobros/CobrosScreen'
+import type { CobrosOpenParams } from './modules/cobros/types'
+
+type AppScreen = 'home' | 'clientes' | 'presupuestos' | 'materiales' | 'configuracion' | 'economia' | 'mas' | 'trabajos' | 'cobros'
 
 function App() {
-  const [screen, setScreen] = useState<'home' | 'clientes' | 'presupuestos' | 'materiales' | 'configuracion' | 'economia' | 'mas' | 'trabajos'>('home')
+  const [screen, setScreen] = useState<AppScreen>('home')
+  const [cobrosOpenParams, setCobrosOpenParams] = useState<CobrosOpenParams | null>(null)
+  const [cobrosReturn, setCobrosReturn] = useState<AppScreen>('mas')
+
+  function abrirCobros(params: CobrosOpenParams | null, returnTo: AppScreen) {
+    setCobrosOpenParams(params)
+    setCobrosReturn(returnTo)
+    setScreen('cobros')
+  }
 
   if (screen === 'clientes') {
     return <ClientesScreen onBack={() => setScreen('home')} />
   }
 
   if (screen === 'presupuestos') {
-    return <PresupuestosScreen onBack={() => setScreen('home')} />
+    return (
+      <PresupuestosScreen
+        onBack={() => setScreen('home')}
+        onRegistrarCobro={(params) => abrirCobros(params, 'presupuestos')}
+      />
+    )
   }
 
   if (screen === 'materiales') {
@@ -39,12 +56,27 @@ function App() {
         onOpenMateriales={() => setScreen('materiales')}
         onOpenEconomia={() => setScreen('economia')}
         onOpenConfig={() => setScreen('configuracion')}
+        onOpenCobros={() => abrirCobros(null, 'mas')}
       />
     )
   }
 
   if (screen === 'trabajos') {
-    return <TrabajosScreen onBack={() => setScreen('home')} />
+    return (
+      <TrabajosScreen
+        onBack={() => setScreen('home')}
+        onRegistrarCobro={(params) => abrirCobros(params, 'trabajos')}
+      />
+    )
+  }
+
+  if (screen === 'cobros') {
+    return (
+      <CobrosScreen
+        onBack={() => { setCobrosOpenParams(null); setScreen(cobrosReturn) }}
+        openParams={cobrosOpenParams ?? undefined}
+      />
+    )
   }
 
   return (

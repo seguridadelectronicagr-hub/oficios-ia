@@ -14,7 +14,9 @@ import {
 import { PresupuestoCard } from './PresupuestoCard'
 import { PresupuestoDetails } from './PresupuestoDetails'
 import { PresupuestoForm } from './PresupuestoForm'
+import { getPresupuestoTotals } from './calculations'
 import { getISODate } from '../../services/storage'
+import type { CobrosOpenParams } from '../cobros/types'
 import './styles.css'
 
 const emptyFormValues: PresupuestoFormValues = {
@@ -35,7 +37,13 @@ const emptyFormValues: PresupuestoFormValues = {
 
 type ScreenMode = 'list' | 'create' | 'edit' | 'details'
 
-export default function PresupuestosScreen({ onBack }: { onBack: () => void }) {
+export default function PresupuestosScreen({
+  onBack,
+  onRegistrarCobro,
+}: {
+  onBack: () => void
+  onRegistrarCobro?: (params: CobrosOpenParams) => void
+}) {
   const [presupuestos, setPresupuestos] = useState<Presupuesto[]>(() => loadPresupuestos())
   const [clientes] = useState<Cliente[]>(() => loadClientes())
   const [search, setSearch] = useState('')
@@ -131,6 +139,15 @@ export default function PresupuestosScreen({ onBack }: { onBack: () => void }) {
     refreshPresupuestos()
   }
 
+  function handleRegistrarCobro() {
+    if (!selected || !onRegistrarCobro) return
+    const totals = getPresupuestoTotals(
+      selected.materiales, selected.manoObra,
+      selected.descuentoPorcentaje, selected.descuentoImporte,
+    )
+    onRegistrarCobro({ clienteId: selected.clienteId, clienteNombre: selected.clienteNombre, presupuestoId: selected.id, presupuestoNumero: selected.numero, importeSugerido: totals.total })
+  }
+
   function handleChangeState(estado: Presupuesto['estado']) {
     if (!selected) return
     if (mode === 'details') {
@@ -216,6 +233,7 @@ export default function PresupuestosScreen({ onBack }: { onBack: () => void }) {
           onChangeState={handleChangeState}
           onUpdatePresupuesto={handleUpdatePresupuesto}
           onMarkAsSent={handleMarkPresupuestoAsEnviado}
+          onRegistrarCobro={onRegistrarCobro ? handleRegistrarCobro : undefined}
         />
       ) : null}
     </div>

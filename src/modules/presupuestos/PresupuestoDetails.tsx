@@ -18,6 +18,7 @@ interface PresupuestoDetailsProps {
   onChangeState: (estado: Presupuesto['estado']) => void
   onUpdatePresupuesto: (id: string, updates: Partial<Omit<Presupuesto, 'id' | 'createdAt' | 'updatedAt'>>) => void
   onMarkAsSent: (id: string) => void
+  onRegistrarCobro?: () => void
 }
 
 export function PresupuestoDetails({
@@ -30,6 +31,7 @@ export function PresupuestoDetails({
   onChangeState,
   onUpdatePresupuesto,
   onMarkAsSent,
+  onRegistrarCobro,
 }: PresupuestoDetailsProps) {
   const totals = getPresupuestoTotals(
     presupuesto.materiales,
@@ -286,6 +288,11 @@ export function PresupuestoDetails({
           <button type="button" className="button button--primary" onClick={() => setShowPdfModal(true)}>
             Generar PDF
           </button>
+          {onRegistrarCobro ? (
+            <button type="button" className="button button--secondary" onClick={onRegistrarCobro}>
+              Registrar cobro
+            </button>
+          ) : null}
         </div>
 
         {pdfBlob ? (

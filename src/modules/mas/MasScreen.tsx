@@ -5,11 +5,13 @@ export default function MasScreen({
   onOpenMateriales,
   onOpenEconomia,
   onOpenConfig,
+  onOpenCobros,
 }: {
   onBack: () => void
   onOpenMateriales: () => void
   onOpenEconomia: () => void
   onOpenConfig: () => void
+  onOpenCobros: () => void
 }) {
   return (
     <main className="mas-screen">
@@ -21,6 +23,13 @@ export default function MasScreen({
         <h1 className="mas-screen__title">Atajos adicionales</h1>
       </header>
       <section className="mas-screen__grid">
+        <SectionCard
+          title="Cobros"
+          description="Registrá y controlá los cobros de tus trabajos y presupuestos."
+          icon="💰"
+          actionLabel="Ver cobros"
+          onAction={onOpenCobros}
+        />
         <SectionCard
           title="Materiales"
           description="Administrá el catálogo de materiales para tus presupuestos."

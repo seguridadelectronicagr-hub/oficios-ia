@@ -1,0 +1,175 @@
+.cobros-screen {
+  min-height: 100vh;
+  background: #f7f5ff;
+  padding: 18px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cobros-screen__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.cobros-screen__eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #6b6375;
+}
+
+.cobros-screen__title {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: #0f0d13;
+}
+
+.cobros-screen__panel {
+  background: #ffffff;
+  border: 1px solid rgba(15, 15, 20, 0.08);
+  border-radius: 26px;
+  padding: 18px;
+  box-shadow: 0 18px 40px rgba(17, 18, 27, 0.08);
+  display: grid;
+  gap: 14px;
+}
+
+.cobros-screen__toolbar {
+  display: grid;
+  gap: 10px;
+}
+
+.cobros-screen__toolbar input,
+.cobros-screen__toolbar input[type="month"] {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(15, 15, 20, 0.12);
+  border-radius: 18px;
+  font-size: 1rem;
+}
+
+/* Summary */
+.cobros-summary {
+  padding: 14px;
+  background: #f5f3ff;
+  border: 1px solid rgba(15, 15, 20, 0.08);
+  border-radius: 20px;
+  display: grid;
+  gap: 8px;
+}
+
+.cobros-summary__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.cobros-summary__total strong {
+  font-size: 1.35rem;
+  color: #0f0d13;
+}
+
+.cobros-summary__count {
+  font-size: 0.9rem;
+  color: #6b6375;
+}
+
+.cobros-summary__medio {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: #4f4a5a;
+}
+
+/* List */
+.cobro-list {
+  display: grid;
+  gap: 10px;
+}
+
+.cobro-card {
+  padding: 14px 16px;
+  background: #f8f6ff;
+  border: 1px solid rgba(15, 15, 20, 0.08);
+  border-radius: 20px;
+  display: grid;
+  gap: 10px;
+}
+
+.cobro-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.cobro-card__cliente {
+  margin: 0;
+  font-weight: 600;
+  color: #0f0d13;
+}
+
+.cobro-card__importe {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #065f46;
+  white-space: nowrap;
+}
+
+.cobro-card__meta {
+  margin: 0;
+  font-size: 0.87rem;
+  color: #6b6375;
+}
+
+.cobro-card__obs {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #4f4a5a;
+}
+
+.cobro-card__actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Form */
+.cobros-form {
+  display: grid;
+  gap: 16px;
+}
+
+.cobros-form label {
+  display: grid;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: #4f4a5a;
+}
+
+.cobros-form input,
+.cobros-form select,
+.cobros-form textarea {
+  width: 100%;
+  border: 1px solid rgba(15, 15, 20, 0.12);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  color: #0f0d13;
+}
+
+.cobros-form__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .cobros-screen__toolbar {
+    grid-template-columns: 1fr auto auto;
+  }
+}

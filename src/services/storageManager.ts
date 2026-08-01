@@ -11,6 +11,7 @@ export const STORAGE_KEYS = {
   ECONOMIA_CATEGORIAS: 'oficios-ia:economia:categorias',
   DOCUMENTOS: 'oficios-ia:documentos',
   TRABAJOS: 'oficios-ia:trabajos',
+  COBROS: 'oficios-ia:cobros',
   META: META_KEY,
 }
 
@@ -59,6 +60,7 @@ export function exportBackup(): string {
       economiaCategorias: readKey(STORAGE_KEYS.ECONOMIA_CATEGORIAS) ?? [],
       documentos: readKey(STORAGE_KEYS.DOCUMENTOS) ?? [],
       trabajos: readKey(STORAGE_KEYS.TRABAJOS) ?? [],
+      cobros: readKey(STORAGE_KEYS.COBROS) ?? [],
     },
   }
   return JSON.stringify(payload, null, 2)
@@ -86,6 +88,7 @@ export async function exportBackupAsync(): Promise<string> {
       economiaCategorias: readKey(STORAGE_KEYS.ECONOMIA_CATEGORIAS) ?? [],
       documentos: docsWithBlobs,
       trabajos: readKey(STORAGE_KEYS.TRABAJOS) ?? [],
+      cobros: readKey(STORAGE_KEYS.COBROS) ?? [],
     },
   }
   return JSON.stringify(payload, null, 2)
@@ -262,6 +265,15 @@ registerMigration(3, 4, (meta) => {
     writeKey(STORAGE_KEYS.TRABAJOS, [])
   }
   meta.schemaVersion = 4
+})
+
+registerMigration(4, 5, (meta) => {
+  // Schema v5 introduces el modulo de cobros.
+  const existingCobros = readKey<Array<Record<string, unknown>>>(STORAGE_KEYS.COBROS)
+  if (!Array.isArray(existingCobros)) {
+    writeKey(STORAGE_KEYS.COBROS, [])
+  }
+  meta.schemaVersion = 5
 })
 
 export default {
