@@ -1,4 +1,5 @@
 import type { Cliente } from './types'
+import { ClienteDocumentosPanel } from './documentos/ClienteDocumentosPanel'
 
 interface ClienteDetailsProps {
   cliente: Cliente
@@ -61,6 +62,8 @@ export function ClienteDetails({ cliente, onEdit, onDelete, onBack }: ClienteDet
           </button>
         </div>
       </div>
+
+      <ClienteDocumentosPanel clienteId={cliente.id} />
     </section>
   )
 }

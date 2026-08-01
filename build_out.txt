@@ -1,10 +1,10 @@
 [36mvite v8.2.0 [32mbuilding client environment for production...[36m[39m
-[2Ktransforming...✓ 230 modules transformed.
+[2Ktransforming...✓ 235 modules transformed.
 rendering chunks...
 computing gzip size...
 dist/index.html                       0.46 kB │ gzip:   0.29 kB
-dist/assets/index-DX7MPsde.css       13.84 kB │ gzip:   2.79 kB
-dist/assets/index-CScm7uEe.js       261.38 kB │ gzip:  75.18 kB
-dist/assets/pdfService-DNGQrNWr.js  424.08 kB │ gzip: 176.85 kB
+dist/assets/index-D7Je-6cC.css       15.33 kB │ gzip:   2.99 kB
+dist/assets/index-Degc7orm.js       269.61 kB │ gzip:  77.21 kB
+dist/assets/pdfService-Tw9tWoHp.js  424.08 kB │ gzip: 176.85 kB
 
-[32m✓ built in 565ms[39m
+[32m✓ built in 637ms[39m

@@ -5,8 +5,8 @@ import { APP_VERSION, SCHEMA_VERSION } from '../../version'
 export default function ConfigScreen({ onBack }: { onBack: () => void }) {
   const [message, setMessage] = useState<string | null>(null)
 
-  function handleExport() {
-    const data = storageManager.exportBackup()
+  async function handleExport() {
+    const data = await storageManager.exportBackupAsync()
     const blob = new Blob([data], { type: 'application/json' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')

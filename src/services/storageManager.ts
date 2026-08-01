@@ -1,4 +1,5 @@
 import { APP_VERSION, SCHEMA_VERSION } from '../version'
+import { getAllBlobsAsBase64, dataUrlToBlob, saveBlob } from '../modules/clientes/documentos/blobStorage'
 
 const META_KEY = 'oficios-ia:meta'
 
@@ -8,6 +9,7 @@ export const STORAGE_KEYS = {
   MATERIALES: 'oficios-ia:materiales',
   ECONOMIA_MOVIMIENTOS: 'oficios-ia:economia:movimientos',
   ECONOMIA_CATEGORIAS: 'oficios-ia:economia:categorias',
+  DOCUMENTOS: 'oficios-ia:documentos',
   META: META_KEY,
 }
 
@@ -54,6 +56,33 @@ export function exportBackup(): string {
       materiales: readKey(STORAGE_KEYS.MATERIALES) ?? [],
       economiaMovimientos: readKey(STORAGE_KEYS.ECONOMIA_MOVIMIENTOS) ?? [],
       economiaCategorias: readKey(STORAGE_KEYS.ECONOMIA_CATEGORIAS) ?? [],
+      documentos: readKey(STORAGE_KEYS.DOCUMENTOS) ?? [],
+    },
+  }
+  return JSON.stringify(payload, null, 2)
+}
+
+/** Backup con blobs de documentos incluidos (async) */
+export async function exportBackupAsync(): Promise<string> {
+  const docsMeta = readKey<Array<Record<string, unknown>>>(STORAGE_KEYS.DOCUMENTOS) ?? []
+  const blobs = await getAllBlobsAsBase64()
+  const blobMap = new Map(blobs.map((b) => [b.id, b.dataUrl]))
+  const docsWithBlobs = docsMeta.map((d) => ({
+    ...d,
+    dataUrl: blobMap.get(String(d['id'])) ?? '',
+  }))
+
+  const payload = {
+    exportedAt: new Date().toISOString(),
+    appVersion: APP_VERSION,
+    schemaVersion: SCHEMA_VERSION,
+    data: {
+      clientes: readKey(STORAGE_KEYS.CLIENTES) ?? [],
+      presupuestos: readKey(STORAGE_KEYS.PRESUPUESTOS) ?? [],
+      materiales: readKey(STORAGE_KEYS.MATERIALES) ?? [],
+      economiaMovimientos: readKey(STORAGE_KEYS.ECONOMIA_MOVIMIENTOS) ?? [],
+      economiaCategorias: readKey(STORAGE_KEYS.ECONOMIA_CATEGORIAS) ?? [],
+      documentos: docsWithBlobs,
     },
   }
   return JSON.stringify(payload, null, 2)
@@ -136,6 +165,32 @@ export function importBackup(json: string) {
   writeKey(STORAGE_KEYS.ECONOMIA_MOVIMIENTOS, economiaMovimientos)
   writeKey(STORAGE_KEYS.ECONOMIA_CATEGORIAS, economiaCategorias)
 
+  // documentos es opcional — puede no existir en backups anteriores
+  if (Array.isArray(data.documentos)) {
+    const existingDocumentos = readKey<Array<Record<string, unknown>>>(STORAGE_KEYS.DOCUMENTOS) ?? []
+    const documentosById = new Map(existingDocumentos.map((d) => [String((d as Record<string, unknown>)['id']), d]))
+    const pendingBlobs: Array<{ id: string; dataUrl: string; mimeType: string }> = []
+    for (const d of data.documentos as Array<unknown>) {
+      const doc = d as Record<string, unknown>
+      const id = doc['id']
+      if (typeof id === 'undefined') continue
+      if (!documentosById.has(String(id))) {
+        // extraer dataUrl antes de guardar en metadatos
+        const { dataUrl, ...meta } = doc as Record<string, unknown> & { dataUrl?: string }
+        existingDocumentos.push(meta as Record<string, unknown>)
+        if (typeof dataUrl === 'string' && dataUrl.length > 0) {
+          pendingBlobs.push({ id: String(id), dataUrl, mimeType: String(doc['mimeType'] ?? 'application/octet-stream') })
+        }
+      }
+    }
+    writeKey(STORAGE_KEYS.DOCUMENTOS, existingDocumentos)
+    // restaurar blobs en IndexedDB (fire-and-forget; no bloquea el restore)
+    for (const { id, dataUrl, mimeType } of pendingBlobs) {
+      const blob = dataUrlToBlob(dataUrl, mimeType)
+      saveBlob(id, blob).catch(() => { /* fallo silencioso, metadato queda sin blob */ })
+    }
+  }
+
   // Update meta
   saveMeta({ schemaVersion: SCHEMA_VERSION, appVersion: APP_VERSION })
 
@@ -190,6 +245,7 @@ export default {
   loadMeta,
   saveMeta,
   exportBackup,
+  exportBackupAsync,
   importBackup,
   registerMigration,
   runMigrations,
