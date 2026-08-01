@@ -1,0 +1,21 @@
+
+C:\Users\dihag\Desktop\oficios-ia\src\App.tsx
+  28:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\dihag\Desktop\oficios-ia\src\App.tsx:28:5
+  26 |     const userAgent = nav.userAgent || ''
+  27 |     const isSafari = /Safari/i.test(userAgent) && !/CriOS|FxiOS|Chrome|Android/i.test(userAgent)
+> 28 |     setShowSafariWarning(isSafari && !isStandalone)
+     |     ^^^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  29 |   }, [])
+  30 |
+  31 |   function abrirCobros(params: CobrosOpenParams | null, returnTo: AppScreen) {  react-hooks/set-state-in-effect
+
+✖ 1 problem (1 error, 0 warnings)
+

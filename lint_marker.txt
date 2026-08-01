@@ -1,1 +1,1 @@
-LINT_OK
+LINT_FAIL

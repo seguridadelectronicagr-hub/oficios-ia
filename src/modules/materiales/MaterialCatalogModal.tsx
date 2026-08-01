@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { MaterialCatalogItem } from './types'
 import {
   createMaterial,
@@ -45,6 +45,32 @@ export function MaterialCatalogModal({ open, initialMode = 'search', onClose, on
   const [manualValues, setManualValues] = useState({ ...emptyManualValues })
   const [saveToCatalog, setSaveToCatalog] = useState(false)
   const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!open) return
+
+    const previousBodyOverflow = document.body.style.overflow
+    const previousBodyOverflowX = document.body.style.overflowX
+    const previousBodyPosition = document.body.style.position
+    const previousBodyTop = document.body.style.top
+    const previousBodyWidth = document.body.style.width
+    const scrollY = window.scrollY
+
+    document.body.style.position = 'fixed'
+    document.body.style.top = `-${scrollY}px`
+    document.body.style.width = '100%'
+    document.body.style.overflow = 'hidden'
+    document.body.style.overflowX = 'hidden'
+
+    return () => {
+      document.body.style.overflow = previousBodyOverflow
+      document.body.style.overflowX = previousBodyOverflowX
+      document.body.style.position = previousBodyPosition
+      document.body.style.top = previousBodyTop
+      document.body.style.width = previousBodyWidth
+      window.scrollTo({ top: scrollY })
+    }
+  }, [open])
 
   const favoriteItems = useMemo(() => items.filter((item) => item.favorito), [items])
 
@@ -150,256 +176,260 @@ export function MaterialCatalogModal({ open, initialMode = 'search', onClose, on
           </button>
         </header>
 
-        <div className="modal-card__search">
-          <input
-            type="search"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="Buscar material, unidad o categoría"
-          />
-        </div>
+        <div className="modal-card__body">
+          <div className="modal-card__search">
+            <input
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Buscar material, unidad o categoría"
+            />
+          </div>
 
-        <div className="modal-card__tabs">
-          <button
-            type="button"
-            className={`button ${mode === 'search' ? 'button--primary' : 'button--secondary'}`}
-            onClick={() => {
-              setMode('search')
-              setSelectedItem(null)
-              setError(null)
-            }}
-          >
-            Catálogo
-          </button>
-          <button
-            type="button"
-            className={`button ${mode === 'manual' ? 'button--primary' : 'button--secondary'}`}
-            onClick={() => {
-              setMode('manual')
-              setError(null)
-            }}
-          >
-            Material manual
-          </button>
-        </div>
+          <div className="modal-card__tabs">
+            <button
+              type="button"
+              className={`button ${mode === 'search' ? 'button--primary' : 'button--secondary'}`}
+              onClick={() => {
+                setMode('search')
+                setSelectedItem(null)
+                setError(null)
+              }}
+            >
+              Catálogo
+            </button>
+            <button
+              type="button"
+              className={`button ${mode === 'manual' ? 'button--primary' : 'button--secondary'}`}
+              onClick={() => {
+                setMode('manual')
+                setError(null)
+              }}
+            >
+              Material manual
+            </button>
+          </div>
 
-        {mode === 'search' ? (
-          <>
-            {items.length === 0 ? (
-              <div className="empty-state">
-                <p>No hay materiales en el catálogo aún.</p>
-                <p>Podés agregar un material manualmente y guardarlo en el catálogo.</p>
-              </div>
-            ) : null}
-
-            {favoriteItems.length > 0 ? (
-              <section className="catalog-section">
-                <h3>Favoritos</h3>
-                <div className="material-catalog-list">
-                  {favoriteItems.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      className="material-catalog-item"
-                      onClick={() => handleSelect(item)}
-                    >
-                      <div>
-                        <strong>{item.nombre}</strong>
-                        <p>{item.categoria ?? item.unidad}</p>
-                      </div>
-                      <div className="material-catalog-item__meta">
-                        <small>Costo {item.costoUnitario.toFixed(2)}</small>
-                        <small>Venta {item.precioUnitario.toFixed(2)}</small>
-                      </div>
-                      <span
-                        className="material-catalog-item__favorite"
-                        onClick={(event) => {
-                          event.stopPropagation()
-                          handleToggleFavorite(item)
-                        }}
-                      >
-                        ★
-                      </span>
-                    </button>
-                  ))}
+          {mode === 'search' ? (
+            <>
+              {items.length === 0 ? (
+                <div className="empty-state">
+                  <p>No hay materiales en el catálogo aún.</p>
+                  <p>Podés agregar un material manualmente y guardarlo en el catálogo.</p>
                 </div>
-              </section>
-            ) : null}
+              ) : null}
 
-            {recentItems.length > 0 ? (
-              <section className="catalog-section">
-                <h3>Usados recientemente</h3>
-                <div className="material-catalog-list">
-                  {recentItems.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      className="material-catalog-item"
-                      onClick={() => handleSelect(item)}
-                    >
-                      <div>
-                        <strong>{item.nombre}</strong>
-                        <p>{item.categoria ?? item.unidad}</p>
-                      </div>
-                      <div className="material-catalog-item__meta">
-                        <small>Costo {item.costoUnitario.toFixed(2)}</small>
-                        <small>Venta {item.precioUnitario.toFixed(2)}</small>
-                      </div>
-                      <span
-                        className="material-catalog-item__favorite"
-                        onClick={(event) => {
-                          event.stopPropagation()
-                          handleToggleFavorite(item)
-                        }}
+              {favoriteItems.length > 0 ? (
+                <section className="catalog-section">
+                  <h3>Favoritos</h3>
+                  <div className="material-catalog-list">
+                    {favoriteItems.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        className="material-catalog-item"
+                        onClick={() => handleSelect(item)}
                       >
-                        {item.favorito ? '★' : '☆'}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </section>
-            ) : null}
-
-            <section className="catalog-section">
-              <h3>Catálogo</h3>
-              <div className="material-catalog-list">
-                {visibleItems.length === 0 ? (
-                  <div className="empty-state">
-                    <p>No hay materiales para ese término.</p>
+                        <div>
+                          <strong>{item.nombre}</strong>
+                          <p>{item.categoria ?? item.unidad}</p>
+                        </div>
+                        <div className="material-catalog-item__meta">
+                          <small>Costo {item.costoUnitario.toFixed(2)}</small>
+                          <small>Venta {item.precioUnitario.toFixed(2)}</small>
+                        </div>
+                        <span
+                          className="material-catalog-item__favorite"
+                          onClick={(event) => {
+                            event.stopPropagation()
+                            handleToggleFavorite(item)
+                          }}
+                        >
+                          ★
+                        </span>
+                      </button>
+                    ))}
                   </div>
-                ) : (
-                  visibleItems.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      className={`material-catalog-item ${selectedItem?.id === item.id ? 'material-catalog-item--selected' : ''}`}
-                      onClick={() => handleSelect(item)}
-                    >
-                      <div>
-                        <strong>{item.nombre}</strong>
-                        <p>{item.categoria ?? item.unidad}</p>
-                      </div>
-                      <div className="material-catalog-item__meta">
-                        <small>Costo {item.costoUnitario.toFixed(2)}</small>
-                        <small>Venta {item.precioUnitario.toFixed(2)}</small>
-                      </div>
-                      <span
-                        className="material-catalog-item__favorite"
-                        onClick={(event) => {
-                          event.stopPropagation()
-                          handleToggleFavorite(item)
-                        }}
-                      >
-                        {item.favorito ? '★' : '☆'}
-                      </span>
-                    </button>
-                  ))
-                )}
-              </div>
-            </section>
+                </section>
+              ) : null}
 
-            {selectedItem ? (
-              <section className="catalog-selection-panel">
-                <h3>Agregar "{selectedItem.nombre}"</h3>
-                <div className="catalog-selection-row">
+              {recentItems.length > 0 ? (
+                <section className="catalog-section">
+                  <h3>Usados recientemente</h3>
+                  <div className="material-catalog-list">
+                    {recentItems.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        className="material-catalog-item"
+                        onClick={() => handleSelect(item)}
+                      >
+                        <div>
+                          <strong>{item.nombre}</strong>
+                          <p>{item.categoria ?? item.unidad}</p>
+                        </div>
+                        <div className="material-catalog-item__meta">
+                          <small>Costo {item.costoUnitario.toFixed(2)}</small>
+                          <small>Venta {item.precioUnitario.toFixed(2)}</small>
+                        </div>
+                        <span
+                          className="material-catalog-item__favorite"
+                          onClick={(event) => {
+                            event.stopPropagation()
+                            handleToggleFavorite(item)
+                          }}
+                        >
+                          {item.favorito ? '★' : '☆'}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              ) : null}
+
+              <section className="catalog-section">
+                <h3>Catálogo</h3>
+                <div className="material-catalog-list">
+                  {visibleItems.length === 0 ? (
+                    <div className="empty-state">
+                      <p>No hay materiales para ese término.</p>
+                    </div>
+                  ) : (
+                    visibleItems.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        className={`material-catalog-item ${selectedItem?.id === item.id ? 'material-catalog-item--selected' : ''}`}
+                        onClick={() => handleSelect(item)}
+                      >
+                        <div>
+                          <strong>{item.nombre}</strong>
+                          <p>{item.categoria ?? item.unidad}</p>
+                        </div>
+                        <div className="material-catalog-item__meta">
+                          <small>Costo {item.costoUnitario.toFixed(2)}</small>
+                          <small>Venta {item.precioUnitario.toFixed(2)}</small>
+                        </div>
+                        <span
+                          className="material-catalog-item__favorite"
+                          onClick={(event) => {
+                            event.stopPropagation()
+                            handleToggleFavorite(item)
+                          }}
+                        >
+                          {item.favorito ? '★' : '☆'}
+                        </span>
+                      </button>
+                    ))
+                  )}
+                </div>
+              </section>
+
+              {selectedItem ? (
+                <section className="catalog-selection-panel">
+                  <h3>Agregar "{selectedItem.nombre}"</h3>
+                  <div className="catalog-selection-row">
+                    <label>
+                      Unidad
+                      <input type="text" value={selectedItem.unidad} disabled />
+                    </label>
+                    <label>
+                      Costo unitario
+                      <input type="text" value={selectedItem.costoUnitario.toFixed(2)} disabled />
+                    </label>
+                    <label>
+                      Precio unitario
+                      <input type="text" value={selectedItem.precioUnitario.toFixed(2)} disabled />
+                    </label>
+                    <label>
+                      Cantidad
+                      <input
+                        type="number"
+                        min="1"
+                        value={quantity}
+                        onChange={(event) => setQuantity(Number(event.target.value))}
+                      />
+                    </label>
+                  </div>
+                  <div className="catalog-selection-summary">
+                    Subtotal: {Number(selectedItem.costoUnitario * quantity).toFixed(2)} costo · {Number(selectedItem.precioUnitario * quantity).toFixed(2)} venta
+                  </div>
+                  <div className="catalog-selection-actions">
+                    <button type="button" className="button button--secondary" onClick={() => setSelectedItem(null)}>
+                      Cancelar selección
+                    </button>
+                    <button type="button" className="button button--primary" onClick={handleConfirmSelection}>
+                      Agregar al presupuesto
+                    </button>
+                  </div>
+                </section>
+              ) : null}
+            </>
+          ) : (
+            <section className="manual-add-panel">
+              <div className="manual-form-scroll">
+                <div className="material-form">
+                  <label>
+                    Descripción
+                    <input
+                      type="text"
+                      value={manualValues.descripcion}
+                      onChange={(event) => setManualValues((current) => ({ ...current, descripcion: event.target.value }))}
+                    />
+                  </label>
                   <label>
                     Unidad
-                    <input type="text" value={selectedItem.unidad} disabled />
+                    <input
+                      type="text"
+                      value={manualValues.unidad}
+                      onChange={(event) => setManualValues((current) => ({ ...current, unidad: event.target.value }))}
+                    />
+                  </label>
+                  <label>
+                    Categoría
+                    <input
+                      type="text"
+                      value={manualValues.categoria}
+                      onChange={(event) => setManualValues((current) => ({ ...current, categoria: event.target.value }))}
+                    />
                   </label>
                   <label>
                     Costo unitario
-                    <input type="text" value={selectedItem.costoUnitario.toFixed(2)} disabled />
+                    <input
+                      type="number"
+                      value={manualValues.costoUnitario}
+                      onChange={(event) => setManualValues((current) => ({ ...current, costoUnitario: Number(event.target.value) }))}
+                    />
                   </label>
                   <label>
                     Precio unitario
-                    <input type="text" value={selectedItem.precioUnitario.toFixed(2)} disabled />
+                    <input
+                      type="number"
+                      value={manualValues.precioUnitario}
+                      onChange={(event) => setManualValues((current) => ({ ...current, precioUnitario: Number(event.target.value) }))}
+                    />
                   </label>
                   <label>
                     Cantidad
                     <input
                       type="number"
                       min="1"
-                      value={quantity}
-                      onChange={(event) => setQuantity(Number(event.target.value))}
+                      value={manualValues.cantidad}
+                      onChange={(event) => setManualValues((current) => ({ ...current, cantidad: Number(event.target.value) }))}
                     />
                   </label>
+                  <label className="material-form__checkbox">
+                    <input
+                      type="checkbox"
+                      checked={saveToCatalog}
+                      onChange={(event) => setSaveToCatalog(event.target.checked)}
+                    />
+                    Guardar también en catálogo
+                  </label>
+                  {error ? <p className="form-error">{error}</p> : null}
                 </div>
-                <div className="catalog-selection-summary">
-                  Subtotal: {Number(selectedItem.costoUnitario * quantity).toFixed(2)} costo · {Number(selectedItem.precioUnitario * quantity).toFixed(2)} venta
-                </div>
-                <div className="catalog-selection-actions">
-                  <button type="button" className="button button--secondary" onClick={() => setSelectedItem(null)}>
-                    Cancelar selección
-                  </button>
-                  <button type="button" className="button button--primary" onClick={handleConfirmSelection}>
-                    Agregar al presupuesto
-                  </button>
-                </div>
-              </section>
-            ) : null}
-          </>
-        ) : (
-          <section className="manual-add-panel">
-            <div className="material-form">
-              <label>
-                Descripción
-                <input
-                  type="text"
-                  value={manualValues.descripcion}
-                  onChange={(event) => setManualValues((current) => ({ ...current, descripcion: event.target.value }))}
-                />
-              </label>
-              <label>
-                Unidad
-                <input
-                  type="text"
-                  value={manualValues.unidad}
-                  onChange={(event) => setManualValues((current) => ({ ...current, unidad: event.target.value }))}
-                />
-              </label>
-              <label>
-                Categoría
-                <input
-                  type="text"
-                  value={manualValues.categoria}
-                  onChange={(event) => setManualValues((current) => ({ ...current, categoria: event.target.value }))}
-                />
-              </label>
-              <label>
-                Costo unitario
-                <input
-                  type="number"
-                  value={manualValues.costoUnitario}
-                  onChange={(event) => setManualValues((current) => ({ ...current, costoUnitario: Number(event.target.value) }))}
-                />
-              </label>
-              <label>
-                Precio unitario
-                <input
-                  type="number"
-                  value={manualValues.precioUnitario}
-                  onChange={(event) => setManualValues((current) => ({ ...current, precioUnitario: Number(event.target.value) }))}
-                />
-              </label>
-              <label>
-                Cantidad
-                <input
-                  type="number"
-                  min="1"
-                  value={manualValues.cantidad}
-                  onChange={(event) => setManualValues((current) => ({ ...current, cantidad: Number(event.target.value) }))}
-                />
-              </label>
-              <label className="material-form__checkbox">
-                <input
-                  type="checkbox"
-                  checked={saveToCatalog}
-                  onChange={(event) => setSaveToCatalog(event.target.checked)}
-                />
-                Guardar también en catálogo
-              </label>
-              {error ? <p className="form-error">{error}</p> : null}
-              <div className="material-form__actions">
+              </div>
+              <div className="manual-form__footer">
                 <button type="button" className="button button--secondary" onClick={() => setMode('search')}>
                   Volver al catálogo
                 </button>
@@ -407,9 +437,9 @@ export function MaterialCatalogModal({ open, initialMode = 'search', onClose, on
                   Agregar material
                 </button>
               </div>
-            </div>
-          </section>
-        )}
+            </section>
+          )}
+        </div>
       </div>
     </div>
   )

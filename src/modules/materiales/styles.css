@@ -113,27 +113,82 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
+  height: 100dvh;
+  overflow: hidden;
   background: rgba(15, 15, 20, 0.38);
   display: grid;
   place-items: center;
-  padding: 18px;
+  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
   z-index: 20;
+  overscroll-behavior: contain;
 }
 
 .modal-card {
   width: min(680px, 100%);
+  max-height: 100dvh;
+  min-height: 0;
+  height: min(100dvh, 100svh);
   background: #ffffff;
   border-radius: 28px;
   padding: 22px;
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 18px;
   box-shadow: 0 24px 60px rgba(17, 18, 27, 0.12);
+  overflow: hidden;
+}
+
+.modal-card__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  gap: 18px;
+  padding-right: 4px;
 }
 
 .modal-card__header {
+  flex: 0 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  gap: 12px;
+  z-index: 2;
+  background: #ffffff;
+}
+
+.manual-add-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1 1 auto;
+  gap: 12px;
+}
+
+.manual-form-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding-right: 4px;
+}
+
+.manual-form__footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: grid;
+  gap: 12px;
+  padding-top: 12px;
+  background: #ffffff;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+.catalog-selection-actions,
+.material-form__actions {
+  display: grid;
   gap: 12px;
 }
 

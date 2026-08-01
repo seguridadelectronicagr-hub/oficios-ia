@@ -43,6 +43,19 @@ export function loadMeta() {
   return meta
 }
 
+function ensureCollectionArray(key: string): Array<Record<string, unknown>> {
+  const existing = readKey<Array<Record<string, unknown>>>(key)
+  if (Array.isArray(existing)) {
+    return existing
+  }
+  if (localStorage.getItem(key) === null) {
+    const initialized: Array<Record<string, unknown>> = []
+    writeKey(key, initialized)
+    return initialized
+  }
+  return []
+}
+
 export function saveMeta(meta: { schemaVersion: number; appVersion: string }) {
   writeKey(META_KEY, meta)
 }
@@ -185,6 +198,20 @@ export function importBackup(json: string) {
     writeKey(STORAGE_KEYS.TRABAJOS, existingTrabajos)
   }
 
+  // cobros es opcional — puede no existir en backups anteriores
+  if (Array.isArray(data.cobros)) {
+    const existingCobros = readKey<Array<Record<string, unknown>>>(STORAGE_KEYS.COBROS) ?? []
+    const cobrosById = new Map(existingCobros.map((c) => [String((c as Record<string, unknown>)['id']), c]))
+    for (const c of data.cobros as Array<unknown>) {
+      const id = (c as Record<string, unknown>)['id']
+      if (typeof id === 'undefined') continue
+      if (!cobrosById.has(String(id))) {
+        existingCobros.push(c as Record<string, unknown>)
+      }
+    }
+    writeKey(STORAGE_KEYS.COBROS, existingCobros)
+  }
+
   // documentos es opcional — puede no existir en backups anteriores
   if (Array.isArray(data.documentos)) {
     const existingDocumentos = readKey<Array<Record<string, unknown>>>(STORAGE_KEYS.DOCUMENTOS) ?? []
@@ -228,15 +255,23 @@ export function registerMigration(from: number, to: number, migrate: Migration) 
 export function runMigrations() {
   const meta = loadMeta()
   let current = meta.schemaVersion
-  if (current === SCHEMA_VERSION) return
-  // apply migrations in order
-  migrations
+  if (current >= SCHEMA_VERSION) return
+
+  const pending = migrations
     .filter((m) => m.from >= current && m.to <= SCHEMA_VERSION)
     .sort((a, b) => a.from - b.from)
-    .forEach((m) => {
-      m.migrate(meta)
-      current = m.to
-    })
+
+  for (const migration of pending) {
+    try {
+      migration.migrate(meta)
+      current = migration.to
+    } catch (error) {
+      console.error('Migration failed, preserving existing storage', error)
+      saveMeta({ schemaVersion: current, appVersion: APP_VERSION })
+      return
+    }
+  }
+
   saveMeta({ schemaVersion: SCHEMA_VERSION, appVersion: APP_VERSION })
 }
 
@@ -247,32 +282,20 @@ registerMigration(1, 2, (meta) => {
 
 registerMigration(2, 3, (meta) => {
   // Schema v3 introduces the economía personal module.
-  const existingMovimientos = readKey<Array<Record<string, unknown>>>(STORAGE_KEYS.ECONOMIA_MOVIMIENTOS)
-  const existingCategorias = readKey<Array<Record<string, unknown>>>(STORAGE_KEYS.ECONOMIA_CATEGORIAS)
-  if (!Array.isArray(existingMovimientos)) {
-    writeKey(STORAGE_KEYS.ECONOMIA_MOVIMIENTOS, [])
-  }
-  if (!Array.isArray(existingCategorias)) {
-    writeKey(STORAGE_KEYS.ECONOMIA_CATEGORIAS, [])
-  }
+  ensureCollectionArray(STORAGE_KEYS.ECONOMIA_MOVIMIENTOS)
+  ensureCollectionArray(STORAGE_KEYS.ECONOMIA_CATEGORIAS)
   meta.schemaVersion = 3
 })
 
 registerMigration(3, 4, (meta) => {
   // Schema v4 introduces el modulo de trabajos.
-  const existingTrabajos = readKey<Array<Record<string, unknown>>>(STORAGE_KEYS.TRABAJOS)
-  if (!Array.isArray(existingTrabajos)) {
-    writeKey(STORAGE_KEYS.TRABAJOS, [])
-  }
+  ensureCollectionArray(STORAGE_KEYS.TRABAJOS)
   meta.schemaVersion = 4
 })
 
 registerMigration(4, 5, (meta) => {
   // Schema v5 introduces el modulo de cobros.
-  const existingCobros = readKey<Array<Record<string, unknown>>>(STORAGE_KEYS.COBROS)
-  if (!Array.isArray(existingCobros)) {
-    writeKey(STORAGE_KEYS.COBROS, [])
-  }
+  ensureCollectionArray(STORAGE_KEYS.COBROS)
   meta.schemaVersion = 5
 })
 
