@@ -1,0 +1,265 @@
+.presupuestos-screen {
+  min-height: 100vh;
+  padding: 18px 16px 24px;
+  background: #f7f5ff;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.presupuestos-screen__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.presupuestos-screen__eyebrow {
+  margin: 0 0 4px;
+  color: #6b6375;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.presupuestos-screen__title {
+  margin: 0;
+  font-size: 1.95rem;
+  color: #0f0d13;
+}
+
+.presupuestos-screen__panel {
+  background: #ffffff;
+  border: 1px solid rgba(15, 15, 20, 0.08);
+  border-radius: 26px;
+  box-shadow: 0 18px 40px rgba(17, 18, 27, 0.08);
+  padding: 18px;
+}
+
+.presupuestos-screen__toolbar {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.presupuestos-screen__toolbar input,
+.presupuestos-screen__toolbar select {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(15, 15, 20, 0.12);
+  border-radius: 18px;
+}
+
+.presupuesto-list,
+.empty-state {
+  display: grid;
+  gap: 12px;
+}
+
+.presupuesto-card {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  background: #f8f6ff;
+  border: 1px solid rgba(15, 15, 20, 0.08);
+  border-radius: 20px;
+  text-align: left;
+}
+
+.presupuesto-card__numero,
+.presupuesto-card__cliente,
+.presupuesto-card__descripcion {
+  margin: 0;
+}
+
+.presupuesto-card__meta {
+  display: grid;
+  gap: 8px;
+  text-align: right;
+  min-width: 120px;
+}
+
+.presupuesto-card__total {
+  margin: 0;
+  font-weight: 700;
+  color: #0f0d13;
+}
+
+.estado {
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  text-transform: capitalize;
+}
+
+.estado--borrador {
+  background: #f3e8ff;
+  color: #6d28d9;
+}
+
+.estado--enviado {
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+.estado--aceptado {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.estado--rechazado {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.estado--vencido {
+  background: #fde68a;
+  color: #92400e;
+}
+
+.presupuesto-form,
+.presupuesto-details {
+  background: #ffffff;
+  border: 1px solid rgba(15, 15, 20, 0.08);
+  border-radius: 26px;
+  box-shadow: 0 18px 40px rgba(17, 18, 27, 0.08);
+  padding: 18px;
+  display: grid;
+  gap: 18px;
+}
+
+.presupuesto-form__header,
+.presupuesto-details__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.presupuesto-form__section,
+.presupuesto-details__section {
+  display: grid;
+  gap: 14px;
+}
+
+.presupuesto-form__section-header,
+.presupuesto-details__section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.presupuesto-form__section label,
+.presupuesto-details__section label {
+  display: grid;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+.presupuesto-form__section input,
+.presupuesto-form__section select,
+.presupuesto-form__section textarea,
+.presupuesto-details select {
+  width: 100%;
+  border: 1px solid rgba(15, 15, 20, 0.12);
+  border-radius: 18px;
+  padding: 14px 16px;
+  font-size: 1rem;
+}
+
+.presupuesto-form__grid {
+  display: grid;
+  gap: 14px;
+}
+
+.presupuesto-form__item,
+.presupuesto-details__item {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid rgba(15, 15, 20, 0.08);
+  border-radius: 20px;
+  background: #f8f6ff;
+}
+
+.presupuesto-form__item-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.presupuesto-form__item-foot,
+.presupuesto-details__summary,
+.presupuesto-details__actions,
+.presupuesto-form__actions {
+  display: grid;
+  gap: 12px;
+}
+
+.presupuesto-form__summary,
+.presupuesto-details__summary {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid rgba(15, 15, 20, 0.08);
+  border-radius: 20px;
+  background: #f5f3ff;
+}
+
+.presupuesto-form__discount-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.button {
+  cursor: pointer;
+  border: none;
+  border-radius: 18px;
+  padding: 14px 18px;
+  font-weight: 600;
+}
+
+.button--primary {
+  background: #aa3bff;
+  color: white;
+}
+
+.button--secondary {
+  background: #f0eff8;
+  color: #0f0d13;
+}
+
+.button--danger {
+  background: #ff5757;
+  color: white;
+}
+
+.button--link {
+  background: transparent;
+  color: #0f0d13;
+  padding: 0;
+}
+
+.empty-state {
+  padding: 18px;
+  border: 1px dashed rgba(15, 15, 20, 0.2);
+  border-radius: 20px;
+  background: #faf8ff;
+  color: #6b6375;
+}
+
+@media (min-width: 640px) {
+  .presupuestos-screen__toolbar {
+    grid-template-columns: 1fr 220px auto;
+  }
+
+  .presupuesto-form__grid,
+  .presupuesto-form__discount-row,
+  .presupuesto-form__actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
