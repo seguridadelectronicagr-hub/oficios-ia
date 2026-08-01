@@ -1,0 +1,269 @@
+.trabajos-screen {
+  min-height: 100vh;
+  background: #f7f5ff;
+  padding: 18px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.trabajos-screen__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.trabajos-screen__eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #6b6375;
+}
+
+.trabajos-screen__title {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: #0f0d13;
+}
+
+.trabajos-screen__panel {
+  background: #ffffff;
+  border: 1px solid rgba(15, 15, 20, 0.08);
+  border-radius: 26px;
+  padding: 18px;
+  box-shadow: 0 18px 40px rgba(17, 18, 27, 0.08);
+  display: grid;
+  gap: 14px;
+}
+
+.trabajos-screen__toolbar {
+  display: grid;
+  gap: 10px;
+}
+
+.trabajos-screen__toolbar input,
+.trabajos-screen__toolbar select {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(15, 15, 20, 0.12);
+  border-radius: 18px;
+  font-size: 1rem;
+}
+
+/* List */
+.trabajo-list {
+  display: grid;
+  gap: 10px;
+}
+
+.trabajo-card {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #f8f6ff;
+  border: 1px solid rgba(15, 15, 20, 0.08);
+  border-radius: 20px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.trabajo-card__main {
+  display: grid;
+  gap: 3px;
+}
+
+.trabajo-card__titulo {
+  margin: 0;
+  font-weight: 600;
+  color: #0f0d13;
+}
+
+.trabajo-card__cliente,
+.trabajo-card__fecha {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #6b6375;
+}
+
+.trabajo-card__badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Badges estado */
+.trabajo-estado {
+  display: inline-flex;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.trabajo-estado--pendiente {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.trabajo-estado--en-proceso {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.trabajo-estado--finalizado {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+/* Badges prioridad */
+.trabajo-prioridad {
+  display: inline-flex;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.73rem;
+}
+
+.trabajo-prioridad--baja {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.trabajo-prioridad--media {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.trabajo-prioridad--alta {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Form */
+.trabajos-form {
+  display: grid;
+  gap: 16px;
+}
+
+.trabajos-form label {
+  display: grid;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: #4f4a5a;
+}
+
+.trabajos-form input,
+.trabajos-form select,
+.trabajos-form textarea {
+  width: 100%;
+  border: 1px solid rgba(15, 15, 20, 0.12);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  color: #0f0d13;
+}
+
+.trabajos-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.trabajos-form__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Detail */
+.trabajo-detail {
+  display: grid;
+  gap: 16px;
+}
+
+.trabajo-detail__badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.trabajo-detail__section {
+  display: grid;
+  gap: 6px;
+}
+
+.trabajo-detail__section h3 {
+  margin: 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #6b6375;
+}
+
+.trabajo-detail__section p {
+  margin: 0;
+  color: #0f0d13;
+}
+
+.trabajo-detail__subsection-label {
+  margin: 4px 0 2px !important;
+  font-size: 0.85rem !important;
+  color: #6b6375 !important;
+}
+
+.trabajo-detail__item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9rem;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(15, 15, 20, 0.06);
+}
+
+.trabajo-detail__total {
+  margin: 6px 0 0 !important;
+  font-weight: 700;
+  color: #0f0d13 !important;
+}
+
+.trabajo-detail__estado {
+  padding: 12px 0 0;
+}
+
+.trabajo-detail__estado label {
+  display: grid;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: #4f4a5a;
+}
+
+.trabajo-detail__estado select {
+  width: 100%;
+  border: 1px solid rgba(15, 15, 20, 0.12);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 1rem;
+}
+
+.trabajo-detail__actions {
+  display: grid;
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .trabajos-screen__toolbar {
+    grid-template-columns: 1fr auto auto;
+  }
+
+  .trabajo-detail__actions {
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+  }
+}

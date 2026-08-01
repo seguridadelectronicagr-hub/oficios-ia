@@ -1,5 +1,5 @@
 export const APP_VERSION = '0.1.1'
-export const SCHEMA_VERSION = 3
+export const SCHEMA_VERSION = 4
 
 export default {
   APP_VERSION,

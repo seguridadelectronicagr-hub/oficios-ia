@@ -10,6 +10,7 @@ export const STORAGE_KEYS = {
   ECONOMIA_MOVIMIENTOS: 'oficios-ia:economia:movimientos',
   ECONOMIA_CATEGORIAS: 'oficios-ia:economia:categorias',
   DOCUMENTOS: 'oficios-ia:documentos',
+  TRABAJOS: 'oficios-ia:trabajos',
   META: META_KEY,
 }
 
@@ -57,6 +58,7 @@ export function exportBackup(): string {
       economiaMovimientos: readKey(STORAGE_KEYS.ECONOMIA_MOVIMIENTOS) ?? [],
       economiaCategorias: readKey(STORAGE_KEYS.ECONOMIA_CATEGORIAS) ?? [],
       documentos: readKey(STORAGE_KEYS.DOCUMENTOS) ?? [],
+      trabajos: readKey(STORAGE_KEYS.TRABAJOS) ?? [],
     },
   }
   return JSON.stringify(payload, null, 2)
@@ -83,6 +85,7 @@ export async function exportBackupAsync(): Promise<string> {
       economiaMovimientos: readKey(STORAGE_KEYS.ECONOMIA_MOVIMIENTOS) ?? [],
       economiaCategorias: readKey(STORAGE_KEYS.ECONOMIA_CATEGORIAS) ?? [],
       documentos: docsWithBlobs,
+      trabajos: readKey(STORAGE_KEYS.TRABAJOS) ?? [],
     },
   }
   return JSON.stringify(payload, null, 2)
@@ -165,6 +168,20 @@ export function importBackup(json: string) {
   writeKey(STORAGE_KEYS.ECONOMIA_MOVIMIENTOS, economiaMovimientos)
   writeKey(STORAGE_KEYS.ECONOMIA_CATEGORIAS, economiaCategorias)
 
+  // trabajos es opcional — puede no existir en backups anteriores
+  if (Array.isArray(data.trabajos)) {
+    const existingTrabajos = readKey<Array<Record<string, unknown>>>(STORAGE_KEYS.TRABAJOS) ?? []
+    const trabajosById = new Map(existingTrabajos.map((t) => [String((t as Record<string, unknown>)['id']), t]))
+    for (const t of data.trabajos as Array<unknown>) {
+      const id = (t as Record<string, unknown>)['id']
+      if (typeof id === 'undefined') continue
+      if (!trabajosById.has(String(id))) {
+        existingTrabajos.push(t as Record<string, unknown>)
+      }
+    }
+    writeKey(STORAGE_KEYS.TRABAJOS, existingTrabajos)
+  }
+
   // documentos es opcional — puede no existir en backups anteriores
   if (Array.isArray(data.documentos)) {
     const existingDocumentos = readKey<Array<Record<string, unknown>>>(STORAGE_KEYS.DOCUMENTOS) ?? []
@@ -236,6 +253,15 @@ registerMigration(2, 3, (meta) => {
     writeKey(STORAGE_KEYS.ECONOMIA_CATEGORIAS, [])
   }
   meta.schemaVersion = 3
+})
+
+registerMigration(3, 4, (meta) => {
+  // Schema v4 introduces el modulo de trabajos.
+  const existingTrabajos = readKey<Array<Record<string, unknown>>>(STORAGE_KEYS.TRABAJOS)
+  if (!Array.isArray(existingTrabajos)) {
+    writeKey(STORAGE_KEYS.TRABAJOS, [])
+  }
+  meta.schemaVersion = 4
 })
 
 export default {

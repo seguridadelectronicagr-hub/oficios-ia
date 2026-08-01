@@ -7,23 +7,7 @@ import MaterialesScreen from './modules/materiales/MaterialesScreen'
 import ConfigScreen from './modules/config/ConfigScreen'
 import EconomiaScreen from './modules/economia/EconomiaScreen'
 import MasScreen from './modules/mas/MasScreen'
-
-function TrabajosScreen({ onBack }: { onBack: () => void }) {
-  return (
-    <main className="home-screen">
-      <button type="button" className="button button--link" onClick={onBack}>
-        ← Volver
-      </button>
-      <section className="home-screen__header">
-        <p className="home-screen__eyebrow">Trabajos</p>
-        <h1 className="home-screen__title">Trabajos — Próximamente</h1>
-        <p className="home-screen__subtitle">
-          Este módulo todavía no está disponible, pero ya puedes volver al inicio.
-        </p>
-      </section>
-    </main>
-  )
-}
+import TrabajosScreen from './modules/trabajos/TrabajosScreen'
 
 function App() {
   const [screen, setScreen] = useState<'home' | 'clientes' | 'presupuestos' | 'materiales' | 'configuracion' | 'economia' | 'mas' | 'trabajos'>('home')
