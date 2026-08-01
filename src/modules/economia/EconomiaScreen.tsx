@@ -76,6 +76,8 @@ export default function EconomiaScreen({ onBack }: { onBack: () => void }) {
     setForm((current) => ({ ...current, ...values }))
   }
 
+  const [importeError, setImporteError] = useState<string | null>(null)
+
   function handleSave() {
     const categoria = categorias.find((item) => item.id === form.categoriaId)
     if (!categoria) {
@@ -83,8 +85,10 @@ export default function EconomiaScreen({ onBack }: { onBack: () => void }) {
     }
     const importe = Number(form.importe.replace(',', '.'))
     if (Number.isNaN(importe) || importe <= 0) {
+      setImporteError('Ingresá un importe mayor que cero.')
       return
     }
+    setImporteError(null)
     const payload = {
       tipo: form.tipo,
       importe,
@@ -128,6 +132,7 @@ export default function EconomiaScreen({ onBack }: { onBack: () => void }) {
   function handleCancel() {
     setEditing(null)
     setForm(defaultForm)
+    setImporteError(null)
   }
 
   return (
@@ -188,7 +193,8 @@ export default function EconomiaScreen({ onBack }: { onBack: () => void }) {
           </label>
           <label>
             Importe
-            <input type="number" value={form.importe} onChange={(event) => applyFormValues({ importe: event.target.value })} placeholder="0.00" />
+            <input type="number" value={form.importe} onChange={(event) => { applyFormValues({ importe: event.target.value }); setImporteError(null) }} placeholder="0.00" />
+            {importeError ? <p className="form-error">{importeError}</p> : null}
           </label>
           <label>
             Categoría

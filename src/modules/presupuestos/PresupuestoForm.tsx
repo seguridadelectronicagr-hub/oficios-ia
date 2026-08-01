@@ -297,7 +297,7 @@ export function PresupuestoForm({
 
       <PresupuestoFormMateriales
         materiales={values.materiales}
-        onOpenCatalog={markDirty}
+        onOpenCatalog={() => {}}
         onAddManualMaterial={addManualMaterial}
         onSelectCatalogItem={addMaterialFromCatalog}
         onUpdateMaterial={updateMaterial}
