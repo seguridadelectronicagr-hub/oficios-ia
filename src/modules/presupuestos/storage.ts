@@ -1,7 +1,8 @@
 import type { Presupuesto } from './types'
 import { getISODate } from '../../services/storage'
+import storageManager from '../../services/storageManager'
 
-const STORAGE_KEY = 'oficios-ia:presupuestos'
+const STORAGE_KEY = storageManager.STORAGE_KEYS.PRESUPUESTOS
 
 function randomId() {
   return typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
@@ -10,23 +11,12 @@ function randomId() {
 }
 
 function loadStorage(): Presupuesto[] {
-  const raw = localStorage.getItem(STORAGE_KEY)
-  if (!raw) {
-    return []
-  }
-
-  try {
-    const items = JSON.parse(raw) as Presupuesto[]
-    return Array.isArray(items) ? items : []
-  } catch {
-    console.error('Error parsing presupuestos storage')
-    return []
-  }
+  return storageManager.readKey<Presupuesto[]>(STORAGE_KEY) ?? []
 }
 
 function saveStorage(items: Presupuesto[]) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(items))
+    storageManager.writeKey(STORAGE_KEY, items)
     return items
   } catch (error) {
     console.error('Error saving presupuestos', error)

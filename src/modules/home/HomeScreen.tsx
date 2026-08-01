@@ -1,81 +1,56 @@
 import { SectionCard } from '../../components/ui/SectionCard'
-import type { NavItem } from '../../types'
-
-const navItems: Array<{ key: NavItem; label: string }> = [
-  { key: 'inicio', label: 'Inicio' },
-  { key: 'clientes', label: 'Clientes' },
-  { key: 'presupuestos', label: 'Presupuestos' },
-  { key: 'trabajos', label: 'Trabajos' },
-  { key: 'cobros', label: 'Cobros' },
-  { key: 'configuracion', label: 'Ajustes' },
-]
 
 export default function HomeScreen({
   onOpenClientes,
   onOpenPresupuestos,
+  onOpenTrabajos,
+  onOpenMore,
 }: {
   onOpenClientes: () => void
   onOpenPresupuestos: () => void
+  onOpenTrabajos: () => void
+  onOpenMore: () => void
 }) {
   return (
     <main className="home-screen">
       <header className="home-screen__header">
         <p className="home-screen__eyebrow">Oficios IA</p>
-        <h1 className="home-screen__title">Gestión offline para oficios</h1>
+        <h1 className="home-screen__title">Simplifica tu día a día</h1>
         <p className="home-screen__subtitle">
-          Controla clientes, presupuestos y trabajos desde tu celular sin conexión.
+          Accede rápido a clientes, presupuestos y herramientas útiles sin distraerte.
         </p>
       </header>
 
       <section className="home-screen__grid">
         <SectionCard
           title="Clientes"
-          description="Registra y revisa datos de tus clientes en cualquier momento."
+          description="Registra y revisa datos de tus clientes sin conexión."
           icon="👤"
           actionLabel="Ver clientes"
           onAction={onOpenClientes}
         />
         <SectionCard
           title="Presupuestos"
-          description="Crea presupuestos con materiales, mano de obra y márgenes claros."
+          description="Crea y revisa tus presupuestos con claridad."
           icon="🧾"
           actionLabel="Ver presupuestos"
           onAction={onOpenPresupuestos}
         />
         <SectionCard
           title="Trabajos"
-          description="Sigue el estado de tus trabajos y mantén notas rápidas."
+          description="Mantén tus trabajos y notas rápidas en un lugar central."
           icon="🔧"
-          actionLabel="Próximamente"
-          onAction={() => undefined}
+          actionLabel="Ver trabajos"
+          onAction={onOpenTrabajos}
         />
         <SectionCard
-          title="Cobros"
-          description="Registra pagos y planifica cobros sin depender de internet."
-          icon="💰"
-          actionLabel="Próximamente"
-          onAction={() => undefined}
+          title="Más"
+          description="Encuentra materiales, economía personal y ajustes." 
+          icon="➕"
+          actionLabel="Ver más"
+          onAction={onOpenMore}
         />
       </section>
-
-      <nav className="home-screen__nav" aria-label="Navegación principal">
-        {navItems.slice(0, 5).map((item) => (
-          <button
-            key={item.key}
-            type="button"
-            className="home-screen__nav-item"
-            onClick={
-              item.key === 'clientes'
-                ? onOpenClientes
-                : item.key === 'presupuestos'
-                ? onOpenPresupuestos
-                : undefined
-            }
-          >
-            {item.label}
-          </button>
-        ))}
-      </nav>
     </main>
   )
 }

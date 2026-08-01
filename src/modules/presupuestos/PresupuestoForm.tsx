@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { Cliente } from '../clientes/types'
+import type { MaterialCatalogItem } from '../materiales/types'
 import type {
   ManoObraItem,
   PresupuestoFormValues,
@@ -21,15 +22,18 @@ interface PresupuestoFormProps {
   onCancel: () => void
 }
 
-function emptyMaterial(): PresupuestoMaterial {
-  return {
-    id: `material-${Date.now()}`,
-    descripcion: '',
-    cantidad: 1,
-    unidad: '',
-    costoUnitario: 0,
-    precioUnitario: 0,
-  }
+type DuplicateResolution = 'sum' | 'new' | 'cancel'
+
+function pickDuplicateResolution(description: string): DuplicateResolution {
+  const answer = window.prompt(
+    `El material "${description}" ya está en el presupuesto.\n` +
+    `Ingresa 1 para sumar la cantidad existente, 2 para crear una línea nueva, 3 para cancelar.`,
+    '1',
+  )
+
+  if (answer === '1') return 'sum'
+  if (answer === '2') return 'new'
+  return 'cancel'
 }
 
 function emptyManoObra(): ManoObraItem {
@@ -49,7 +53,7 @@ export function PresupuestoForm({
 }: PresupuestoFormProps) {
   const [values, setValues] = useState(initialValues)
   const [showConfirm, setShowConfirm] = useState(false)
-  const [focused, setFocused] = useState(false)
+  const [isDirty, setIsDirty] = useState(false)
 
   const totals = useMemo(() => {
     return getPresupuestoTotals(
@@ -60,8 +64,13 @@ export function PresupuestoForm({
     )
   }, [values])
 
+  function markDirty() {
+    setIsDirty(true)
+  }
+
   function updateField<Key extends keyof PresupuestoFormValues>(field: Key, value: PresupuestoFormValues[Key]) {
     setValues((current) => ({ ...current, [field]: value }))
+    markDirty()
   }
 
   function updateMaterial(id: string, field: keyof PresupuestoMaterial, value: string) {
@@ -78,6 +87,7 @@ export function PresupuestoForm({
           : item,
       ),
     }))
+    markDirty()
   }
 
   function updateManoObra(id: string, field: keyof ManoObraItem, value: string) {
@@ -94,13 +104,111 @@ export function PresupuestoForm({
           : item,
       ),
     }))
+    markDirty()
   }
 
-  function addMaterial() {
-    setValues((current) => ({
-      ...current,
-      materiales: [...current.materiales, emptyMaterial()],
-    }))
+  function addManualMaterial(material: Omit<PresupuestoMaterial, 'id'>) {
+    setValues((current) => {
+      const existingIndex = current.materiales.findIndex(
+        (item) => item.descripcion.trim().toLowerCase() === material.descripcion.trim().toLowerCase()
+      )
+      if (existingIndex === -1) {
+        return {
+          ...current,
+          materiales: [
+            ...current.materiales,
+            {
+              id: `material-${Date.now()}`,
+              ...material,
+            },
+          ],
+        }
+      }
+
+      const existing = current.materiales[existingIndex]
+      const resolution = pickDuplicateResolution(existing.descripcion)
+      if (resolution === 'cancel') {
+        return current
+      }
+      if (resolution === 'sum') {
+        return {
+          ...current,
+          materiales: current.materiales.map((item, index) =>
+            index === existingIndex
+              ? { ...item, cantidad: item.cantidad + material.cantidad }
+              : item,
+          ),
+        }
+      }
+
+      return {
+        ...current,
+        materiales: [
+          ...current.materiales,
+          {
+            id: `material-${Date.now()}`,
+            ...material,
+          },
+        ],
+      }
+    })
+    markDirty()
+  }
+
+  function addMaterialFromCatalog(material: MaterialCatalogItem, cantidad: number) {
+    setValues((current) => {
+      const existingIndex = current.materiales.findIndex((item) => item.catalogId === material.id)
+      if (existingIndex === -1) {
+        return {
+          ...current,
+          materiales: [
+            ...current.materiales,
+            {
+              id: `material-${Date.now()}`,
+              descripcion: material.nombre,
+              cantidad,
+              unidad: material.unidad,
+              costoUnitario: material.costoUnitario,
+              precioUnitario: material.precioUnitario,
+              catalogId: material.id,
+            },
+          ],
+        }
+      }
+
+      const existing = current.materiales[existingIndex]
+      const resolution = pickDuplicateResolution(existing.descripcion)
+      if (resolution === 'cancel') {
+        return current
+      }
+      if (resolution === 'sum') {
+        return {
+          ...current,
+          materiales: current.materiales.map((item, index) =>
+            index === existingIndex
+              ? { ...item, cantidad: item.cantidad + cantidad }
+              : item,
+          ),
+        }
+      }
+
+      return {
+        ...current,
+        materiales: [
+          ...current.materiales,
+          {
+            id: `material-${Date.now()}`,
+            descripcion: material.nombre,
+            cantidad,
+            unidad: material.unidad,
+            costoUnitario: material.costoUnitario,
+            precioUnitario: material.precioUnitario,
+            catalogId: material.id,
+          },
+        ],
+      }
+    })
+    markDirty()
   }
 
   function addManoObra() {
@@ -131,10 +239,11 @@ export function PresupuestoForm({
     }
 
     onSave(values)
+    setIsDirty(false)
   }
 
   function handleBack() {
-    if (focused) {
+    if (isDirty) {
       const confirmed = window.confirm('Hay cambios que no se guardaron. ¿Quieres continuar?')
       if (!confirmed) {
         return
@@ -165,7 +274,7 @@ export function PresupuestoForm({
             updateField('clienteId', clienteId)
             updateField('clienteNombre', cliente?.nombre ?? '')
           }}
-          onFocus={() => setFocused(true)}
+          onFocus={markDirty}
         />
 
         <PresupuestoFormGeneral
@@ -175,23 +284,25 @@ export function PresupuestoForm({
           fechaValidez={values.fechaValidez}
           estado={values.estado}
           onFieldChange={(field, value) => updateField(field, value)}
-          onFocus={() => setFocused(true)}
+          onFocus={markDirty}
         />
 
         <PresupuestoFormObservaciones
           observaciones={values.observaciones}
           observacionesCliente={values.observacionesCliente}
           onFieldChange={(field, value) => updateField(field, value)}
-          onFocus={() => setFocused(true)}
+          onFocus={markDirty}
         />
       </section>
 
       <PresupuestoFormMateriales
         materiales={values.materiales}
-        onAddMaterial={addMaterial}
+        onOpenCatalog={markDirty}
+        onAddManualMaterial={addManualMaterial}
+        onSelectCatalogItem={addMaterialFromCatalog}
         onUpdateMaterial={updateMaterial}
         onRemoveMaterial={removeMaterial}
-        onFocus={() => setFocused(true)}
+        onFocus={markDirty}
       />
 
       <PresupuestoFormManoObra
@@ -199,7 +310,7 @@ export function PresupuestoForm({
         onAddManoObra={addManoObra}
         onUpdateManoObra={updateManoObra}
         onRemoveManoObra={removeManoObra}
-        onFocus={() => setFocused(true)}
+        onFocus={markDirty}
       />
 
       <PresupuestoFormResumen

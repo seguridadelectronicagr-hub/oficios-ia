@@ -1,0 +1,177 @@
+.materiales-screen {
+  min-height: 100vh;
+  background: #f7f5ff;
+  padding: 18px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.materiales-screen__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.materiales-screen__eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #6b6375;
+}
+
+.materiales-screen__title {
+  margin: 0;
+  font-size: 1.95rem;
+  line-height: 1.05;
+  color: #0f0d13;
+}
+
+.materiales-screen__panel {
+  background: #ffffff;
+  border: 1px solid rgba(15, 15, 20, 0.08);
+  border-radius: 28px;
+  padding: 18px;
+  box-shadow: 0 18px 40px rgba(17, 18, 27, 0.08);
+}
+
+.materiales-screen__toolbar {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.materiales-screen__toolbar input,
+.material-form input,
+.material-form textarea,
+.modal-card__search input {
+  width: 100%;
+  border: 1px solid rgba(15, 15, 20, 0.12);
+  border-radius: 18px;
+  padding: 14px 16px;
+  font-size: 1rem;
+  color: #0f0d13;
+}
+
+.material-catalog-list,
+.materiales-screen__panel .cliente-list {
+  display: grid;
+  gap: 12px;
+}
+
+.material-catalog-item-card,
+.material-catalog-item {
+  width: 100%;
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  background: #f8f6ff;
+  border: 1px solid rgba(15, 15, 20, 0.08);
+  border-radius: 20px;
+  text-align: start;
+}
+
+.material-catalog-item-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #6b6375;
+  font-size: 0.95rem;
+}
+
+.material-catalog-item-card__actions,
+.material-form__actions {
+  display: grid;
+  gap: 12px;
+}
+
+.material-form {
+  display: grid;
+  gap: 16px;
+}
+
+.material-form label {
+  display: grid;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: #4f4a5a;
+}
+
+.material-form textarea {
+  min-height: 100px;
+}
+
+.form-error,
+.notice {
+  margin: 0;
+  color: #d42f2f;
+  font-size: 0.9rem;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 15, 20, 0.38);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  z-index: 20;
+}
+
+.modal-card {
+  width: min(680px, 100%);
+  background: #ffffff;
+  border-radius: 28px;
+  padding: 22px;
+  display: grid;
+  gap: 18px;
+  box-shadow: 0 24px 60px rgba(17, 18, 27, 0.12);
+}
+
+.modal-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.modal-card__eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #6b6375;
+}
+
+.material-catalog-item {
+  border: none;
+  background: #f8f6ff;
+  cursor: pointer;
+  text-align: left;
+}
+
+.material-catalog-item div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.material-catalog-item small {
+  display: block;
+  color: #6b6375;
+  font-size: 0.9rem;
+}
+
+@media (min-width: 640px) {
+  .materiales-screen__toolbar {
+    grid-template-columns: 1fr auto;
+  }
+
+  .material-form__actions,
+  .material-catalog-item-card__actions {
+    grid-template-columns: 1fr 1fr;
+  }
+}

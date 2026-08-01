@@ -9,6 +9,7 @@ export interface PresupuestoMaterial {
   unidad: string
   costoUnitario: number
   precioUnitario: number
+  catalogId?: string
 }
 
 export interface ManoObraItem {

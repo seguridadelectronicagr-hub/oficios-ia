@@ -1,0 +1,52 @@
+.mas-screen {
+  min-height: 100vh;
+  padding: 20px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mas-screen__header {
+  display: grid;
+  gap: 10px;
+}
+
+.mas-screen__eyebrow {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6b6375;
+}
+
+.mas-screen__title {
+  margin: 0;
+  font-size: clamp(1.75rem, 5vw, 2.3rem);
+  color: #0f0d13;
+}
+
+.mas-screen__grid {
+  display: grid;
+  gap: 14px;
+}
+
+.mas-screen .button {
+  cursor: pointer;
+  border: none;
+  border-radius: 18px;
+  padding: 14px 18px;
+  font-weight: 600;
+}
+
+.mas-screen .button--link {
+  background: transparent;
+  color: #0f0d13;
+  padding: 0;
+  font-size: 0.95rem;
+}
+
+@media (min-width: 640px) {
+  .mas-screen__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

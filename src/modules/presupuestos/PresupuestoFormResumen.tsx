@@ -14,14 +14,21 @@ export function PresupuestoFormResumen({
   onFieldChange,
 }: PresupuestoFormResumenProps) {
   return (
-    <section className="presupuesto-form__summary">
+    <details className="presupuesto-form__summary" open>
+      <summary className="presupuesto-form__section-header">
+        <h3>Resumen</h3>
+      </summary>
       <div>
         <p>Materiales costo</p>
         <strong>{totals.costoMateriales.toFixed(2)}</strong>
       </div>
       <div>
-        <p>Subtotal</p>
-        <strong>{totals.subtotal.toFixed(2)}</strong>
+        <p>Materiales venta</p>
+        <strong>{totals.ventaMateriales.toFixed(2)}</strong>
+      </div>
+      <div>
+        <p>Mano de obra</p>
+        <strong>{totals.manoObraTotal.toFixed(2)}</strong>
       </div>
       <div className="presupuesto-form__discount-row">
         <label>
@@ -56,6 +63,6 @@ export function PresupuestoFormResumen({
         <p>Margen estimado</p>
         <strong>{totals.margen.toFixed(2)}%</strong>
       </div>
-    </section>
+    </details>
   )
 }

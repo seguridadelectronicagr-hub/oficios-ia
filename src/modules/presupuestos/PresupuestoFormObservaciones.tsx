@@ -12,7 +12,10 @@ export function PresupuestoFormObservaciones({
   onFocus,
 }: PresupuestoFormObservacionesProps) {
   return (
-    <>
+    <details className="presupuesto-form__section" open>
+      <summary className="presupuesto-form__section-header">
+        <h3>Observaciones</h3>
+      </summary>
       <label>
         Observaciones internas
         <textarea
@@ -32,6 +35,6 @@ export function PresupuestoFormObservaciones({
           rows={3}
         />
       </label>
-    </>
+    </details>
   )
 }

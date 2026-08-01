@@ -3,7 +3,10 @@ export type NavItem =
   | 'clientes'
   | 'presupuestos'
   | 'trabajos'
+  | 'mas'
+  | 'materiales'
   | 'cobros'
+  | 'economia'
   | 'configuracion'
 
 export interface BudgetMaterial {

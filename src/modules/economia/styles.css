@@ -1,0 +1,210 @@
+.economia-screen {
+  min-height: 100vh;
+  padding: 18px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.economia-screen__header {
+  display: grid;
+  gap: 10px;
+}
+
+.economia-screen__eyebrow {
+  margin: 0;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #6b6375;
+}
+
+.economia-screen__title {
+  margin: 0;
+  font-size: clamp(1.9rem, 5vw, 2.5rem);
+  color: #0f0d13;
+}
+
+.economia-screen__subtitle {
+  margin: 0;
+  color: #5f556d;
+}
+
+.economia-screen__summary {
+  display: grid;
+  gap: 12px;
+}
+
+.economia-summary-card {
+  background: #fff;
+  border-radius: 22px;
+  border: 1px solid rgba(15, 15, 20, 0.08);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.economia-summary-card--positive {
+  background: #e7f7ee;
+}
+
+.economia-summary-card--neutral {
+  background: #f6f3ff;
+}
+
+.economia-summary-card--negative {
+  background: #fff1f1;
+}
+
+.economia-summary-card--balance {
+  background: #0f0d13;
+  color: #fff;
+}
+
+.economia-summary-card strong {
+  font-size: 1.45rem;
+}
+
+.economia-summary-card small {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.economia-screen__quick-actions {
+  display: grid;
+  gap: 12px;
+}
+
+.economia-screen__form-panel {
+  background: #fff;
+  border-radius: 24px;
+  border: 1px solid rgba(15, 15, 20, 0.08);
+  padding: 18px;
+  display: grid;
+  gap: 18px;
+}
+
+.economia-form-header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.economia-form-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.economia-form-grid label {
+  display: grid;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+.economia-form-grid input,
+.economia-form-grid select,
+.economia-form-grid textarea {
+  width: 100%;
+  border: 1px solid rgba(15, 15, 20, 0.12);
+  border-radius: 16px;
+  padding: 14px 16px;
+  font-size: 1rem;
+}
+
+.economia-form-full {
+  grid-column: 1 / -1;
+}
+
+.economia-form-actions {
+  display: grid;
+  gap: 12px;
+}
+
+.economia-screen__filters {
+  display: grid;
+  gap: 12px;
+}
+
+.economia-screen__history {
+  display: grid;
+  gap: 16px;
+}
+
+.economia-history__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.economia-list {
+  display: grid;
+  gap: 12px;
+}
+
+.economia-item {
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid rgba(15, 15, 20, 0.08);
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.economia-item--ingreso {
+  border-color: #97d6a2;
+}
+
+.economia-item--gasto {
+  border-color: #f7b8b8;
+}
+
+.economia-item--retiro-negocio {
+  border-color: #c5b0ff;
+}
+
+.economia-item__title {
+  margin: 0;
+  font-weight: 700;
+}
+
+.economia-item__details {
+  margin: 0;
+  color: #6b6375;
+}
+
+.economia-item__meta {
+  display: grid;
+  gap: 8px;
+  justify-items: end;
+}
+
+.economia-item__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.economia-category-list {
+  display: grid;
+  gap: 10px;
+}
+
+.economia-category-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 14px 16px;
+  border: 1px solid rgba(15, 15, 20, 0.08);
+}
+
+@media (min-width: 640px) {
+  .economia-screen__summary,
+  .economia-screen__filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .economia-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

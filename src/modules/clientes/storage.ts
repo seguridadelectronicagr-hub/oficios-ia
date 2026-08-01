@@ -1,7 +1,8 @@
 import type { Cliente } from './types'
 import { getISODate } from '../../services/storage'
+import storageManager from '../../services/storageManager'
 
-const STORAGE_KEY = 'oficios-ia:clientes'
+const STORAGE_KEY = storageManager.STORAGE_KEYS.CLIENTES
 
 function randomId() {
   return typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
@@ -10,23 +11,12 @@ function randomId() {
 }
 
 export function loadClientes(): Cliente[] {
-  const raw = localStorage.getItem(STORAGE_KEY)
-  if (!raw) {
-    return []
-  }
-
-  try {
-    const items = JSON.parse(raw) as Cliente[]
-    return Array.isArray(items) ? items : []
-  } catch {
-    console.error('Error parsing clientes storage')
-    return []
-  }
+  return storageManager.readKey<Cliente[]>(STORAGE_KEY) ?? []
 }
 
 function saveClientes(clientes: Cliente[]): Cliente[] {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(clientes))
+    storageManager.writeKey(STORAGE_KEY, clientes)
     return clientes
   } catch (error) {
     console.error('Error saving clientes storage', error)

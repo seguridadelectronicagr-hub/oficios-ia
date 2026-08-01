@@ -17,51 +17,57 @@ export function PresupuestoFormManoObra({
   onFocus,
 }: PresupuestoFormManoObraProps) {
   return (
-    <section className="presupuesto-form__section">
-      <div className="presupuesto-form__section-header">
+    <details className="presupuesto-form__section" open>
+      <summary className="presupuesto-form__section-header">
         <h3>Mano de obra</h3>
-        <button type="button" className="button button--secondary" onClick={onAddManoObra}>
+        <button type="button" className="button button--primary" onClick={onAddManoObra}>
           Agregar concepto
         </button>
-      </div>
+      </summary>
 
       {manoObra.length === 0 ? (
         <p className="empty-state">Agrega conceptos de mano de obra para completar el presupuesto.</p>
       ) : (
         manoObra.map((item) => (
           <div key={item.id} className="presupuesto-form__item">
-            <input
-              type="text"
-              value={item.descripcion}
-              placeholder="Descripción"
-              onChange={(event) => onUpdateManoObra(item.id, 'descripcion', event.target.value)}
-              onFocus={onFocus}
-            />
+            <label>
+              Descripción
+              <input
+                type="text"
+                value={item.descripcion}
+                onChange={(event) => onUpdateManoObra(item.id, 'descripcion', event.target.value)}
+                onFocus={onFocus}
+              />
+            </label>
             <div className="presupuesto-form__item-row">
-              <input
-                type="text"
-                value={item.cantidad.toString()}
-                placeholder="Cantidad"
-                onChange={(event) => onUpdateManoObra(item.id, 'cantidad', event.target.value)}
-                onFocus={onFocus}
-              />
-              <input
-                type="text"
-                value={item.precioUnitario.toString()}
-                placeholder="Precio unitario"
-                onChange={(event) => onUpdateManoObra(item.id, 'precioUnitario', event.target.value)}
-                onFocus={onFocus}
-              />
+              <label>
+                Cantidad
+                <input
+                  type="text"
+                  value={item.cantidad.toString()}
+                  onChange={(event) => onUpdateManoObra(item.id, 'cantidad', event.target.value)}
+                  onFocus={onFocus}
+                />
+              </label>
+              <label>
+                Precio unitario
+                <input
+                  type="text"
+                  value={item.precioUnitario.toString()}
+                  onChange={(event) => onUpdateManoObra(item.id, 'precioUnitario', event.target.value)}
+                  onFocus={onFocus}
+                />
+              </label>
             </div>
             <div className="presupuesto-form__item-foot">
               <span>Subtotal: {parseDecimal(item.cantidad) * parseDecimal(item.precioUnitario)}</span>
-              <button type="button" className="button button--danger" onClick={() => onRemoveManoObra(item.id)}>
+              <button type="button" className="button button--link" onClick={() => onRemoveManoObra(item.id)}>
                 Eliminar
               </button>
             </div>
           </div>
         ))
       )}
-    </section>
+    </details>
   )
 }

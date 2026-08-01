@@ -46,7 +46,7 @@ export function ClienteForm({ initialValues, onSave, onCancel, error }: ClienteF
 
     onSave({
       ...values,
-      nombre: values.nombre.trim(),
+      nombre: values.nombre,
     })
   }
 
