@@ -10,6 +10,7 @@ import MasScreen from './modules/mas/MasScreen'
 import TrabajosScreen from './modules/trabajos/TrabajosScreen'
 import CobrosScreen from './modules/cobros/CobrosScreen'
 import type { CobrosOpenParams } from './modules/cobros/types'
+import { UpdatePrompt } from './components/UpdatePrompt'
 
 type AppScreen = 'home' | 'clientes' | 'presupuestos' | 'materiales' | 'configuracion' | 'economia' | 'mas' | 'trabajos' | 'cobros'
 
@@ -89,4 +90,11 @@ function App() {
   )
 }
 
-export default App
+export default function AppRoot() {
+  return (
+    <>
+      <App />
+      <UpdatePrompt />
+    </>
+  )
+}

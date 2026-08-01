@@ -51,6 +51,8 @@ export default function HomeScreen({
           onAction={onOpenMore}
         />
       </section>
+
+      <p style={{ fontSize: '0.78rem', color: '#9e97aa', textAlign: 'center' }}>Creado por GR</p>
     </main>
   )
 }
